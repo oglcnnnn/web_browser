@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Browser</title>
+
+<style>
+:root {
+    --bg:#f2f2f7;
+    --card:#fff;
+    --text:#000;
+    --accent:#007aff;
+    --border:rgba(0,0,0,0.1);
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg:#000;
+        --card:#1c1c1e;
+        --text:#fff;
+        --accent:#0a84ff;
+        --border:rgba(255,255,255,0.2);
+    }
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif;}
+body{background:var(--bg);color:var(--text);display:flex;flex-direction:column;height:100vh;}
+
+.top-bar{display:flex;justify-content:space-between;padding:15px;background:var(--card);border-bottom:1px solid var(--border);}
+.nav-btn{font-size:20px;background:none;border:none;color:var(--accent);cursor:pointer;}
+.content{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;}
+.bottom-bar{position:fixed;bottom:0;width:100%;padding:12px;background:var(--card);border-top:1px solid var(--border);display:flex;gap:10px;}
+#searchInput{flex:1;padding:12px;border-radius:25px;border:1px solid var(--border);background:transparent;color:var(--text);}
+#searchBtn{padding:12px 18px;border-radius:25px;border:none;background:var(--accent);color:white;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+    <button class="nav-btn" onclick="goBack()">‹</button>
+    <button class="nav-btn" onclick="goForward()">›</button>
+</div>
+
+<div class="content">
+    <h2>Nova Browser</h2>
+</div>
+
+<div class="bottom-bar">
+    <input type="text" id="searchInput" placeholder="Bir şey ara...">
+    <button id="searchBtn" onclick="search()">Ara</button>
+</div>
+
+<script>
+let historyStack = [];
+let historyIndex = -1;
+
+function search() {
+    const q = document.getElementById("searchInput").value.trim();
+    if(!q) return;
+
+    // Tarihçe
+    historyStack = historyStack.slice(0, historyIndex+1);
+    historyStack.push(q);
+    historyIndex++;
+
+    // Arama motorunu seçebilirsin
+    const url = "https://yandex.com/search/?text=" + encodeURIComponent(q);
+    // Yeni sekmede aç
+    window.open(url, "_blank");
+}
+
+function goBack() {
+    if(historyIndex > 0) {
+        historyIndex--;
+        document.getElementById("searchInput").value = historyStack[historyIndex];
+        search();
+    }
+}
+
+function goForward() {
+    if(historyIndex < historyStack.length-1) {
+        historyIndex++;
+        document.getElementById("searchInput").value = historyStack[historyIndex];
+        search();
+    }
+}
+</script>
+
+</body>
+</html>
